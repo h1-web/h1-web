@@ -1,11 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 238" width="1080" height="238" role="img" aria-label="h1-web · Java Backend Engineer">
-<defs><linearGradient id="bg" x2="1" y2=".65"><stop stop-color="#0c1930"/><stop offset="1" stop-color="#113d4b"/></linearGradient>
-<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.1" fill="#a9cfcf" opacity=".22"/></pattern></defs>
-<rect width="1080" height="238" rx="18" fill="url(#bg)"/>
-<rect x="580" width="500" height="238" fill="url(#dots)"/>
-<g font-family="Segoe UI,Arial,sans-serif"><text x="51" y="53" font-size="17" font-weight="600" fill="#7ae9d5" letter-spacing="3.2">JAVA BACKEND ENGINEER</text>
-<text x="47" y="138" font-size="78" font-weight="700" fill="#f3fbff" letter-spacing="-3">h1-web<tspan fill="#7ae9d5">.</tspan></text>
-<text x="52" y="192" font-size="23" fill="#c8dce7">Spring Boot  /  MySQL  /  React  /  TypeScript</text></g>
-<g stroke="#64dfc7" stroke-width="3" fill="#103341"><path d="M640 119H1016M704 119C765 119 715 55 777 55H852C907 55 867 119 930 119" fill="none"/>
-<path d="M776 119C826 119 787 183 852 183H956" stroke="#78aaff" fill="none"/>
-<circle cx="704" cy="119" r="10"/><circle cx="777" cy="55" r="10"/><circle cx="852" cy="55" r="10"/><circle cx="930" cy="119" r="11" fill="#64dfc7"/><circle cx="852" cy="183" r="10" stroke="#78aaff"/><circle cx="956" cy="183" r="10" stroke="#78aaff"/><circle cx="930" cy="119" r="22" opacity=".5" fill="none"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 286" width="1120" height="286" role="img" aria-labelledby="title">
+  <title id="title">Haisheng · h1-web · Java Backend and AI-Assisted Full Stack</title>
+  <defs>
+    <linearGradient id="night" x2="1" y2=".35">
+      <stop stop-color="#081729"/><stop offset=".55" stop-color="#0a2239"/><stop offset="1" stop-color="#073843"/>
+    </linearGradient>
+    <linearGradient id="plate" x1=".2" y1=".1" x2=".95" y2="1">
+      <stop stop-color="#165265"/><stop offset=".75" stop-color="#0b2c44"/><stop offset="1" stop-color="#11415b"/>
+    </linearGradient>
+    <linearGradient id="side" x2="1" y2=".1">
+      <stop stop-color="#18425e"/><stop offset=".5" stop-color="#0b223b"/><stop offset=".51" stop-color="#103247"/><stop offset="1" stop-color="#21817f"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="22" patternUnits="userSpaceOnUse">
+      <path d="M0 0L44 22M0 22L44 0" stroke="#45bdb8" stroke-width=".9" opacity=".19"/>
+    </pattern>
+    <clipPath id="clip"><rect width="1120" height="286" rx="23"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <path fill="url(#night)" d="M0 0h1120v286H0z"/>
+    <path fill="url(#grid)" d="M590 0h530v286H588l110-55-66-33 44-22-66-33 66-33-66-33 66-33z"/>
+    <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M608 198l91-45 55 28m197-81 86-43 100 50M871 211l82 42 164-82" stroke="#44ddc3" stroke-width="2"/>
+      <path d="M661 64l108 54m225 27 98-49" stroke="#ee8146" stroke-width="2" stroke-dasharray="6 8"/>
+      <g stroke="#0b2c40" stroke-width="4" fill="#4ffad0">
+        <circle cx="608" cy="198" r="7"/><circle cx="1037" cy="57" r="8"/><circle cx="953" cy="253" r="7"/>
+        <circle cx="661" cy="64" r="7" fill="#ff7434"/>
+      </g>
+    <g transform="translate(868 182)">
+      <path d="M-133 -2V12Q-133 18 -124 23L-15 78Q0 85 15 78L124 23Q133 18 133 12V-2Z" fill="url(#side)" stroke="#649bc3" stroke-width="1.6"/>
+      <path d="M-125 -8L-15 -63Q0 -70 15 -63L125 -8Q140 0 125 8L15 63Q0 70 -15 63L-125 8Q-140 0 -125 -8Z" fill="url(#plate)" stroke="#649bc3" stroke-width="2.5"/>
+      <path d="M-102 30l15 7m8 4 5 2" stroke="#649bc3" stroke-linecap="round" stroke-width="4"/>
+      <path d="M49 50l57 -28" stroke="#649bc3" stroke-linecap="round" stroke-width="3"/>
+    </g>
+    <g transform="translate(868 137)">
+      <path d="M-133 -2V12Q-133 18 -124 23L-15 78Q0 85 15 78L124 23Q133 18 133 12V-2Z" fill="url(#side)" stroke="#42c9bd" stroke-width="1.6"/>
+      <path d="M-125 -8L-15 -63Q0 -70 15 -63L125 -8Q140 0 125 8L15 63Q0 70 -15 63L-125 8Q-140 0 -125 -8Z" fill="url(#plate)" stroke="#42c9bd" stroke-width="2.5"/>
+      <path d="M-102 30l15 7m8 4 5 2" stroke="#42c9bd" stroke-linecap="round" stroke-width="4"/>
+      <path d="M49 50l57 -28" stroke="#42c9bd" stroke-linecap="round" stroke-width="3"/>
+    </g>
+    <g transform="translate(868 92)">
+      <path d="M-133 -2V12Q-133 18 -124 23L-15 78Q0 85 15 78L124 23Q133 18 133 12V-2Z" fill="url(#side)" stroke="#61f9d0" stroke-width="1.6"/>
+      <path d="M-125 -8L-15 -63Q0 -70 15 -63L125 -8Q140 0 125 8L15 63Q0 70 -15 63L-125 8Q-140 0 -125 -8Z" fill="url(#plate)" stroke="#61f9d0" stroke-width="2.5"/>
+      <path d="M-102 30l15 7m8 4 5 2" stroke="#61f9d0" stroke-linecap="round" stroke-width="4"/>
+      <path d="M49 50l57 -28" stroke="#61f9d0" stroke-linecap="round" stroke-width="3"/>
+    </g>
+      <g transform="matrix(1 .5 -1 .5 868 93)" stroke="#edffff" stroke-width="9">
+        <path d="M-40 -21l-21 21 21 21M40 -21l21 21-21 21"/>
+        <path d="M10 -31l-20 62" stroke="#ff7739"/>
+      </g>
+    </g>
+    <path d="M1015 148q5 24 27 28-22 4-27 29-5-25-27-29 22-4 27-28Z" fill="#52f6c4"/>
+    <path d="M714 69q3 15 16 17-13 3-16 18-3-15-16-18 13-2 16-17Z" fill="#ff7739"/>
+    <path d="M57 60h31" stroke="#ff7434" stroke-width="5"/>
+    <text x="103" y="67" font-family="Consolas,monospace" font-size="22" font-weight="bold" letter-spacing="4" fill="#62f1ca">H1-WEB</text>
+    <text x="51" y="165" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="90" letter-spacing="-4" fill="#f4fbff">Haisheng<tspan fill="#ff7635">.</tspan></text>
+    <text x="56" y="234" font-family="Segoe UI,Arial,sans-serif" font-size="29" font-weight="500" fill="#deedf5">Java Backend<tspan fill="#5ce6c4">  /  </tspan>AI-Assisted Full Stack</text>
+  </g>
+</svg>

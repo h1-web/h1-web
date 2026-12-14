@@ -1,27 +1,32 @@
-<img src="https://raw.githubusercontent.com/h1-web/h1-web/main/header.svg" width="100%" alt="h1-web · Java Backend Engineer · Spring Boot / React / TypeScript">
+<img src="https://raw.githubusercontent.com/h1-web/h1-web/main/header.svg?v=2" width="100%" alt="Haisheng · h1-web · Java 后端与 AI 辅助全栈开发">
 
-## 你好，我是 h1-web
+我是一名 **Java 后端工程师**，用 Spring Boot 和 MySQL 处理权限、并发与事务，也用 React 和 TypeScript 构建工作台。我用 Codex 辅助拆解需求、写代码和设计测试，再对照浏览器请求与数据库记录验收结果。
 
-我是一名 Java 后端工程师，正在把工作范围扩展到 React 前端和自动化测试。我喜欢从用户操作追到数据库里看结果，尤其关注两个问题。请求超时后，用户怎么知道操作是否生效？同一名用户切换企业后，系统怎么保证数据不会串到一起？
+## [CloudOps Hub](https://github.com/h1-web/cloudops-hub)　多租户云资源管理
 
-我用 AI 辅助拆解需求、编写代码和设计测试，再结合源码、浏览器操作和数据库记录核对结果。
+[工作台截图](https://github.com/h1-web/cloudops-hub#demo)　/　[系统架构](https://github.com/h1-web/cloudops-hub#design)　/　[本地运行](https://github.com/h1-web/cloudops-hub#run)　/　[验收记录](https://github.com/h1-web/cloudops-hub#tests)
 
-## 代表项目 · [CloudOps Hub](https://github.com/h1-web/cloudops-hub)
+两家企业都有一台 `vm-001`，同一个用户在甲是管理员，在乙是普通成员。这个项目用**模拟云数据**复现跨企业同名资源、权限切换和同步失败，实际运行登录认证、后台调度、MySQL 事务与操作审计。
 
-**多租户云资源管理工作台**　[查看演示](https://github.com/h1-web/cloudops-hub#demo) · [架构与源码](https://github.com/h1-web/cloudops-hub#design) · [本地运行](https://github.com/h1-web/cloudops-hub#run)
+<a href="https://github.com/h1-web/cloudops-hub#tests"><img src="https://raw.githubusercontent.com/h1-web/h1-web/main/verification.svg" width="100%" alt="CloudOps Hub 本机验收记录：MySQL 集成测试 58/58，浏览器检查 10/10，六类审计事件"></a>
 
-两家企业都拥有编号为 `vm-001` 的虚拟机。管理员可以同步各自的资源，普通成员只能读取所属企业内获准查看的数据。项目用模拟云适配器复现正常和故障场景，认证、后台调度、事务及审计均在 Spring Boot 和 MySQL 中执行。
+### 一次重试，为什么同时出现「成功」和「失败」？
 
-[![CloudOps Hub 工作台 · 同步任务和操作审计](https://raw.githubusercontent.com/h1-web/cloudops-hub/main/docs/showcase/sync-results.png)](https://github.com/h1-web/cloudops-hub#demo)
+任务 #3 首次执行失败后，另一位管理员手动重试。**成功**表示系统受理了重试，**失败**表示第二轮仍未读到云资源。审计记录把两件事分开，保留原发起人、重试人和执行轮次。
 
-### 一次重试，为什么既显示成功又显示失败？
+| 沿着请求看代码 | 处理方式 |
+| :--- | :--- |
+| [React · 请求超时](https://github.com/h1-web/cloudops-hub/blob/0535f59dd59cbf679b422837e720d2de966b19f2/frontend/src/SyncJobsPanel.tsx#L52-L90) | 等待 10 秒后先查最新状态，避免重复发送写请求。 |
+| [Java · 迟到结果](https://github.com/h1-web/cloudops-hub/blob/0535f59dd59cbf679b422837e720d2de966b19f2/src/main/java/com/cloudopshub/sync/service/SyncJobRunner.java#L45-L80) | 用执行编号和租约校验写入资格。旧执行无法更新终态时，回滚本次资源写入。 |
+| [MySQL · 并发重试](https://github.com/h1-web/cloudops-hub/blob/0535f59dd59cbf679b422837e720d2de966b19f2/src/test/java/com/cloudopshub/sync/controller/SyncJobIntegrationTest.java#L424-L466) | 用两个会话同时重试，验证任务只重新排队一次，旧轮次和越权请求都无法改写结果。 |
 
-图中的任务 #3 由用户 #1 发起。用户 #2 点击重试后，系统成功将任务重新排队，但第 2 次读取模拟云资源仍然失败。把**操作是否受理**和**任务执行结果**分开记录，排查时就能看清是谁做了什么、在哪一步失败。
+<details>
+<summary><b>查看任务 #3 的工作台截图与审计时间线</b></summary>
 
-| 设计问题 | 实现与源码 |
-| --- | --- |
-| 重试请求超时，能否再点一次？ | [React 面板](https://github.com/h1-web/cloudops-hub/blob/main/frontend/src/SyncJobsPanel.tsx)先刷新状态，再根据最新执行编号决定是否显示重试入口。 |
-| 旧任务在新一轮执行后才返回怎么办？ | [Java 执行器](https://github.com/h1-web/cloudops-hub/blob/main/src/main/java/com/cloudopshub/sync/service/SyncJobRunner.java)核对执行编号和租约，过期写入随事务回滚。 |
-| 如何证明并发提交只创建一条记录？ | [MySQL 集成测试](https://github.com/h1-web/cloudops-hub/blob/main/src/test/java/com/cloudopshub/sync/controller/SyncJobIntegrationTest.java)覆盖并发提交、竞争领取、迟到执行和回滚。 |
+用户 #1 创建任务，用户 #2 发起重试。按时间从下往上读，可以看到第一次失败、手动重试成功、第二次失败。
 
-[查看验收记录](https://github.com/h1-web/cloudops-hub/blob/main/docs/PROGRESS.md) · [阅读架构决策](https://github.com/h1-web/cloudops-hub/blob/main/docs/DECISIONS.md)
+[![CloudOps Hub 同步任务及操作审计](https://raw.githubusercontent.com/h1-web/cloudops-hub/main/docs/showcase/sync-results.png)](https://github.com/h1-web/cloudops-hub#demo)
+
+</details>
+
+[数据模型](https://github.com/h1-web/cloudops-hub/blob/main/docs/PROJECT_CONTEXT.md) · [技术决策](https://github.com/h1-web/cloudops-hub/blob/main/docs/DECISIONS.md) · [测试复现](https://github.com/h1-web/cloudops-hub/blob/main/docs/ACCEPTANCE.md)
