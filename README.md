@@ -4,9 +4,9 @@
 
 ## [CloudOps Hub](https://github.com/h1-web/cloudops-hub)　多租户云资源管理
 
-[工作台截图](https://github.com/h1-web/cloudops-hub#demo)　/　[系统架构](https://github.com/h1-web/cloudops-hub#design)　/　[本地运行](https://github.com/h1-web/cloudops-hub#run)　/　[验收记录](https://github.com/h1-web/cloudops-hub#tests)
+[工作台截图](https://github.com/h1-web/cloudops-hub#demo)　/　[系统架构](https://github.com/h1-web/cloudops-hub#design)　/　[本地运行](https://github.com/h1-web/cloudops-hub#run)　/　[本机验收记录](https://github.com/h1-web/cloudops-hub#tests)
 
-两家企业都有一台 `vm-001`，同一个用户在甲是管理员，在乙是普通成员。这个项目用**模拟云数据**复现跨企业同名资源、权限切换和同步失败，实际运行登录认证、后台调度、MySQL 事务与操作审计。
+两家企业都有一台 `vm-001`，同一个用户在甲是管理员，在乙是普通成员。切换企业后，能看到的资源和可执行的操作都会变化。云资源来自**模拟数据**，登录认证、任务调度和操作审计由 Spring Boot 和 MySQL 实现。
 
 <a href="https://github.com/h1-web/cloudops-hub#tests"><img src="https://raw.githubusercontent.com/h1-web/h1-web/main/verification.svg" width="100%" alt="CloudOps Hub 本机验收记录：MySQL 集成测试 58/58，浏览器检查 10/10，六类审计事件"></a>
 
@@ -14,11 +14,11 @@
 
 任务 #3 首次执行失败后，另一位管理员手动重试。**成功**表示系统受理了重试，**失败**表示第二轮仍未读到云资源。审计记录把两件事分开，保留原发起人、重试人和执行轮次。
 
-| 沿着请求看代码 | 处理方式 |
+| 源码 | 场景与处理方式 |
 | :--- | :--- |
-| [React · 请求超时](https://github.com/h1-web/cloudops-hub/blob/0535f59dd59cbf679b422837e720d2de966b19f2/frontend/src/SyncJobsPanel.tsx#L52-L90) | 等待 10 秒后先查最新状态，避免重复发送写请求。 |
-| [Java · 迟到结果](https://github.com/h1-web/cloudops-hub/blob/0535f59dd59cbf679b422837e720d2de966b19f2/src/main/java/com/cloudopshub/sync/service/SyncJobRunner.java#L45-L80) | 用执行编号和租约校验写入资格。旧执行无法更新终态时，回滚本次资源写入。 |
-| [MySQL · 并发重试](https://github.com/h1-web/cloudops-hub/blob/0535f59dd59cbf679b422837e720d2de966b19f2/src/test/java/com/cloudopshub/sync/controller/SyncJobIntegrationTest.java#L424-L466) | 用两个会话同时重试，验证任务只重新排队一次，旧轮次和越权请求都无法改写结果。 |
+| [React](https://github.com/h1-web/cloudops-hub/blob/0535f59dd59cbf679b422837e720d2de966b19f2/frontend/src/SyncJobsPanel.tsx#L52-L90) | 重试请求超过 10 秒未响应时，先刷新任务状态，避免重复提交。 |
+| [Java](https://github.com/h1-web/cloudops-hub/blob/0535f59dd59cbf679b422837e720d2de966b19f2/src/main/java/com/cloudopshub/sync/service/SyncJobRunner.java#L45-L80) | 写入时校验执行编号和租约。如果旧轮次的结果迟到，无法更新任务终态，就回滚本次资源写入。 |
+| [MySQL](https://github.com/h1-web/cloudops-hub/blob/0535f59dd59cbf679b422837e720d2de966b19f2/src/test/java/com/cloudopshub/sync/controller/SyncJobIntegrationTest.java#L424-L466) | 用两个会话同时重试，验证任务只重新排队一次，旧轮次和越权请求都无法改写结果。 |
 
 <details>
 <summary><b>查看任务 #3 的工作台截图与审计时间线</b></summary>
