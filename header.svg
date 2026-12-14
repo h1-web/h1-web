@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 238" width="1080" height="238" role="img" aria-label="h1-web · Java Backend Engineer">
+<defs><linearGradient id="bg" x2="1" y2=".65"><stop stop-color="#0c1930"/><stop offset="1" stop-color="#113d4b"/></linearGradient>
+<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.1" fill="#a9cfcf" opacity=".22"/></pattern></defs>
+<rect width="1080" height="238" rx="18" fill="url(#bg)"/>
+<rect x="580" width="500" height="238" fill="url(#dots)"/>
+<g font-family="Segoe UI,Arial,sans-serif"><text x="51" y="53" font-size="17" font-weight="600" fill="#7ae9d5" letter-spacing="3.2">JAVA BACKEND ENGINEER</text>
+<text x="47" y="138" font-size="78" font-weight="700" fill="#f3fbff" letter-spacing="-3">h1-web<tspan fill="#7ae9d5">.</tspan></text>
+<text x="52" y="192" font-size="23" fill="#c8dce7">Spring Boot  /  MySQL  /  React  /  TypeScript</text></g>
+<g stroke="#64dfc7" stroke-width="3" fill="#103341"><path d="M640 119H1016M704 119C765 119 715 55 777 55H852C907 55 867 119 930 119" fill="none"/>
+<path d="M776 119C826 119 787 183 852 183H956" stroke="#78aaff" fill="none"/>
+<circle cx="704" cy="119" r="10"/><circle cx="777" cy="55" r="10"/><circle cx="852" cy="55" r="10"/><circle cx="930" cy="119" r="11" fill="#64dfc7"/><circle cx="852" cy="183" r="10" stroke="#78aaff"/><circle cx="956" cy="183" r="10" stroke="#78aaff"/><circle cx="930" cy="119" r="22" opacity=".5" fill="none"/></g></svg>
